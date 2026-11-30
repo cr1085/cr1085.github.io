@@ -1,0 +1,54 @@
+
+/* Sección de asesoría y capacitación en IA - 3CB */
+.ai-advisory-section {
+  position: relative; overflow: hidden; padding: clamp(54px, 7vw, 92px) 0;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(32,154,255,.13), transparent 36%),
+    radial-gradient(ellipse at 92% 75%, rgba(139,92,246,.12), transparent 34%),
+    var(--bg2, var(--bg));
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.ai-advisory-inner { display: grid; gap: 26px; }
+.ai-advisory-heading { max-width: 850px; margin-inline: auto; text-align: center; }
+.ai-advisory-heading h2 {
+  margin: 12px 0; font-size: clamp(2rem,4.3vw,3.35rem);
+  line-height: 1.08; letter-spacing: -.045em;
+}
+.ai-advisory-heading p {
+  max-width: 760px; margin: 0 auto; color: var(--muted);
+  font-size: clamp(1rem,1.5vw,1.12rem);
+}
+.ai-advisory-highlights {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 20px;
+}
+.ai-advisory-highlights span {
+  padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel,rgba(255,255,255,.04)); color: var(--text); font-size: .82rem;
+}
+.ai-advisory-art {
+  width: 100%; max-width: 1180px; margin: 8px auto 0; padding: clamp(7px,1.2vw,13px);
+  border: 1px solid var(--line); border-radius: clamp(14px,2vw,24px);
+  background: var(--panel,rgba(255,255,255,.04)); box-shadow: 0 22px 65px rgba(0,0,0,.18);
+}
+.ai-advisory-art img {
+  display: block; width: 100%; height: auto; border-radius: clamp(9px,1.4vw,16px);
+}
+.ai-advisory-art figcaption {
+  padding: 10px 8px 2px; color: var(--muted); font-size: .78rem; text-align: center;
+}
+.ai-advisory-bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: 22px;
+  max-width: 1180px; width: 100%; margin: 0 auto; padding: 20px 24px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--panel,rgba(255,255,255,.04));
+}
+.ai-advisory-bottom div { display: grid; gap: 3px; }
+.ai-advisory-bottom strong { color: var(--text); font-size: 1.05rem; }
+.ai-advisory-bottom span { color: var(--muted); font-size: .9rem; }
+.ai-advisory-bottom .button { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width:700px) {
+  .ai-advisory-section { padding: 48px 0; }
+  .ai-advisory-bottom { align-items: stretch; flex-direction: column; padding: 17px; }
+  .ai-advisory-bottom .button { width: 100%; white-space: normal; }
+  .ai-advisory-art { padding: 6px; }
+}
