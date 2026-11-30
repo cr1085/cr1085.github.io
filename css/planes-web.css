@@ -1,0 +1,18 @@
+/* Sección de planes web 3CB: integrada con la identidad y los temas del sitio */
+.web-plans-section{position:relative;overflow:hidden;padding:clamp(58px,8vw,100px) 0;background:radial-gradient(ellipse at 12% 20%,rgba(65,139,255,.13),transparent 42%),radial-gradient(ellipse at 88% 70%,rgba(139,72,255,.11),transparent 38%),var(--bg);border-block:1px solid var(--line)}
+.web-plans-inner{position:relative}
+.web-plans-heading{max-width:850px;margin:0 auto 34px;text-align:center}
+.web-plans-heading .eyebrow{justify-content:center;display:flex;align-items:center;gap:10px}
+.web-plans-heading h2{font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.1;letter-spacing:-.05em;margin:0}
+.web-plans-heading>p{max-width:720px;margin:17px auto 0;color:var(--muted);font-size:1rem}
+.web-plans-highlights{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:22px}
+.web-plans-highlights span{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface,rgba(255,255,255,.035));color:var(--text);font-size:.76rem;font-weight:650}
+.web-plans-art{margin:0;padding:clamp(8px,1.4vw,16px);border:1px solid var(--line);border-radius:22px;background:var(--surface,rgba(255,255,255,.035));box-shadow:0 24px 75px rgba(0,0,0,.16)}
+.web-plans-art img{display:block;width:100%;height:auto;border-radius:14px}
+.web-plans-art figcaption{padding:12px 8px 2px;text-align:center;color:var(--muted);font-size:.73rem}
+.web-plans-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface,rgba(255,255,255,.035))}
+.web-plans-bottom>div{display:flex;flex-direction:column;gap:3px}.web-plans-bottom strong{font-size:1rem;color:var(--text)}.web-plans-bottom span{font-size:.83rem;color:var(--muted)}
+@media(max-width:680px){.web-plans-section{padding:54px 0}.web-plans-heading{margin-bottom:24px}.web-plans-heading>p{font-size:.91rem}.web-plans-highlights{gap:7px}.web-plans-highlights span{font-size:.68rem;padding:7px 9px}.web-plans-art{padding:6px;border-radius:14px}.web-plans-art img{border-radius:9px}.web-plans-art figcaption{font-size:.68rem;line-height:1.45}.web-plans-bottom{align-items:stretch;flex-direction:column;padding:17px}.web-plans-bottom .button{width:100%;text-align:center}}
+/* El bloque hereda los colores del tema activo del documento. */
+:root[data-theme="light"] .web-plans-art,:root[data-theme="light"] .web-plans-bottom{background:rgba(255,255,255,.82)}
+:root[data-theme="eye"] .web-plans-art,:root[data-theme="eye"] .web-plans-bottom{background:rgba(235,226,196,.12)}
