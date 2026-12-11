@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipStudio Optimizer — Compresor y Formateador Rápido de Videos para Redes</title>
+  <meta name="description" content="Herramienta web gratuita para comprimir y formatear videos MP4 (H.264) listos para subir rápido a Facebook, Instagram Reels y TikTok sin errores de carga.">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; color: #38bdf8; }
+    p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
+    input[type="file"] { display: block; width: 100%; box-sizing: border-box; padding: 14px; background: #0f172a; border: 2px dashed #475569; border-radius: 10px; color: #cbd5e1; margin-bottom: 20px; cursor: pointer; }
+    button { background: linear-gradient(135deg, #0284c7, #2563eb); color: white; border: none; padding: 14px 24px; font-size: 1rem; font-weight: bold; border-radius: 10px; cursor: pointer; width: 100%; transition: 0.2s; }
+    button:hover { opacity: 0.95; }
+    button:disabled { background: #475569; cursor: not-allowed; }
+    #estado { margin-top: 16px; font-size: 0.92rem; color: #38bdf8; font-weight: 500; min-height: 22px; }
+    .promo { margin-top: 28px; padding-top: 20px; border-top: 1px solid #334155; font-size: 0.88rem; color: #cbd5e1; }
+    .promo a { display: inline-block; margin-top: 12px; background: #10b981; color: #0f172a; text-decoration: none; font-weight: bold; padding: 12px 20px; border-radius: 8px; transition: 0.2s; }
+    .promo a:hover { background: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚡ Optimizador de Videos para Redes</h1>
+    <p>Optimiza y aligera tus videos al formato universal (H.264 / MP4) para que suban rápido y sin errores a Facebook, Instagram y TikTok. 100% gratis y privado en tu navegador.</p>
+    
+    <input type="file" id="uploader" accept="video/*">
+    <button id="btnProcesar" onclick="optimizarVideo()">🚀 Optimizar Video Ahora</button>
+    <div id="estado"></div>
+
+    <div class="promo">
+      <strong>¿Quieres recortar videos largos y ponerles subtítulos automáticos con IA?</strong><br>
+      <a id="linkHotmart" href="#" target="_blank">Conoce ClipStudio AI Pro →</a>
+    </div>
+  </div>
+
+  <script>
+    const LIB_URL = ["https:", "", "cdn.jsdelivr.net", "npm", "@ffmpeg", "ffmpeg@0.11.6", "dist", "ffmpeg.min.js"].join("/");
+    const CORE_URL = ["https:", "", "cdn.jsdelivr.net", "npm", "@ffmpeg", "core-st@0.11.1", "dist", "ffmpeg-core.js"].join("/");
+    
+    document.getElementById("linkHotmart").href = [
+      "https:", "", "hotmart.com", "es", "marketplace", "productos",
+      "clipstudio-ai-pro-crea-reels-y-shorts-virales-con-ia-licencia-vitalicia",
+      "T108896606Y"
+    ].join("/");
+
+    let ffmpegInstance = null;
+
+    function cargarScript(src) {
+      return new Promise((resolve, reject) => {
+        if (window.FFmpeg) return resolve();
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("No se pudo conectar con jsDelivr."));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function optimizarVideo() {
+      const fileInput = document.getElementById("uploader");
+      const estado = document.getElementById("estado");
+      const btn = document.getElementById("btnProcesar");
+
+      if (!fileInput.files.length) {
+        estado.innerText = "⚠️ Selecciona un video primero.";
+        return;
+      }
+
+      try {
+        btn.disabled = true;
+        estado.innerText = "⏳ Cargando motor de video (solo la primera vez)...";
+
+        await cargarScript(LIB_URL);
+
+        if (!ffmpegInstance) {
+          const { createFFmpeg } = window.FFmpeg;
+          ffmpegInstance = createFFmpeg({
+            log: false,
+            corePath: CORE_URL,
+            mainName: "main"
+          });
+        }
+
+        if (!ffmpegInstance.isLoaded()) {
+          await ffmpegInstance.load();
+        }
+
+        const { fetchFile } = window.FFmpeg;
+        const file = fileInput.files[0];
+        estado.innerText = "⚙️ Optimizando y formateando para redes sociales...";
+
+        ffmpegInstance.FS("writeFile", "entrada.mp4", await fetchFile(file));
+
+        await ffmpegInstance.run(
+          "-i", "entrada.mp4",
+          "-c:v", "libx264",
+          "-pix_fmt", "yuv420p",
+          "-crf", "24",
+          "-preset", "ultrafast",
+          "-c:a", "aac",
+          "-movflags", "+faststart",
+          "salida_redes.mp4"
+        );
+
+        const data = ffmpegInstance.FS("readFile", "salida_redes.mp4");
+        const url = URL.createObjectURL(new Blob([data.buffer], { type: "video/mp4" }));
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "video_optimizado_redes.mp4";
+        a.click();
+
+        estado.innerText = "✅ ¡Listo! Tu video optimizado se ha descargado.";
+      } catch (error) {
+        console.error(error);
+        estado.innerText = "❌ Detalle: " + error.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
